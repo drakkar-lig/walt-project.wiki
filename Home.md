@@ -28,19 +28,19 @@ In this directory (e.g @/rpi2@), we have:
 
 ## Bootup steps
 
-*#* The board is powered on and starts its firmware
-*#* The firmware starts u-boot as a 2nd stage bootloader stored on the SD card
-`#` u-boot starts the 1st stage script stored on the SD card
-`#` u-boot runs its DHCP client procedure in order to gets its IP address + the address of the TFTP server (i.e. the walt server), or reboots if it fails.
+* The board is powered on and starts its firmware
+* The firmware starts u-boot as a 2nd stage bootloader stored on the SD card
+* u-boot starts the 1st stage script stored on the SD card
+* u-boot runs its DHCP client procedure in order to gets its IP address + the address of the TFTP server (i.e. the walt server), or reboots if it fails.
 The model of node is passed to the DHCP server by using the VCI field (vendor class identifier) of the DHCP request.
 The VCI is set on u-boot side by a line such as @setenv bootp_vci "rpi3"@.
-`#` The DHCP server (on the walt server) has a hook allowing to detect a lease has been delivered.
+* The DHCP server (on the walt server) has a hook allowing to detect a lease has been delivered.
 When this happens, a python executable called @walt-dhcp-event@ is run (with mac, ip and vci as parameters).
 This allows to send a node registration request to @walt-server-daemon@
-# If the node is new:
-## @walt-server-daemon@ ensures the default image for this model of node is downloaded and mounted. (This step may last a long time if it involves downloading an image from the docker hub.)
-## when the image is ready and mounted, a symlink @/var/lib/walt/nodes/{mac_address} -> /var/lib/walt/images/<image_path>/fs@ is created 
-# u-boot loads and executes the second stage script @/var/lib/walt/boot/{node_model}.uboot@ using *tftp*
+* If the node is new:
+** @walt-server-daemon@ ensures the default image for this model of node is downloaded and mounted. (This step may last a long time if it involves downloading an image from the docker hub.)
+** when the image is ready and mounted, a symlink @/var/lib/walt/nodes/{mac_address} -> /var/lib/walt/images/<image_path>/fs@ is created 
+* u-boot loads and executes the second stage script @/var/lib/walt/boot/{node_model}.uboot@ using *tftp*
 Having such a second boot stage script stored on the server will allow to update the boot procedure when we update the server, if needed in the future. 
 # u-boot tries to load @/var/lib/walt/nodes/{mac_address}/{node_model}/kernel@ using *tftp*, or reboot if it fails (supposedly the walt image is not ready yet)
 # u-boot tries to load @/var/lib/walt/nodes/{mac_address}/{node_model}/dtb@ using *tftp*;
