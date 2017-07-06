@@ -28,8 +28,8 @@ In this directory (e.g @/rpi2@), we have:
 
 ## Bootup steps
 
-`#` The board is powered on and starts its firmware
-`#` The firmware starts u-boot as a 2nd stage bootloader stored on the SD card
+*#* The board is powered on and starts its firmware
+*#* The firmware starts u-boot as a 2nd stage bootloader stored on the SD card
 `#` u-boot starts the 1st stage script stored on the SD card
 `#` u-boot runs its DHCP client procedure in order to gets its IP address + the address of the TFTP server (i.e. the walt server), or reboots if it fails.
 The model of node is passed to the DHCP server by using the VCI field (vendor class identifier) of the DHCP request.
