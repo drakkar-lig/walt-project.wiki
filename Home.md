@@ -28,16 +28,16 @@ In this directory (e.g @/rpi2@), we have:
 
 ## Bootup steps
 
-1 The board is powered on and starts its firmware  
-2 The firmware starts u-boot as a 2nd stage bootloader stored on the SD card  
-3 u-boot starts the 1st stage script stored on the SD card  
-4 u-boot runs its DHCP client procedure in order to gets its IP address + the address of the TFTP server (i.e. the walt server), or reboots if it fails.
+    1. The board is powered on and starts its firmware  
+    2. The firmware starts u-boot as a 2nd stage bootloader stored on the SD card  
+    3. u-boot starts the 1st stage script stored on the SD card  
+    4. u-boot runs its DHCP client procedure in order to gets its IP address + the address of the TFTP server (i.e. the walt server), or reboots if it fails.
 The model of node is passed to the DHCP server by using the VCI field (vendor class identifier) of the DHCP request.
 The VCI is set on u-boot side by a line such as @setenv bootp_vci "rpi3"@.  
-5 The DHCP server (on the walt server) has a hook allowing to detect a lease has been delivered.
+    5. The DHCP server (on the walt server) has a hook allowing to detect a lease has been delivered.
 When this happens, a python executable called @walt-dhcp-event@ is run (with mac, ip and vci as parameters).
 This allows to send a node registration request to @walt-server-daemon@  
-6 If the node is new:  
+    6. If the node is new:  
 * @walt-server-daemon@ ensures the default image for this model of node is downloaded and mounted. (This step may last a long time if it involves downloading an image from the docker hub.)
 * when the image is ready and mounted, a symlink @/var/lib/walt/nodes/{mac_address} -> /var/lib/walt/images/<image_path>/fs@ is created 
 *#* u-boot loads and executes the second stage script @/var/lib/walt/boot/{node_model}.uboot@ using *tftp*
