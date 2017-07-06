@@ -1,6 +1,5 @@
-h1. Node bootup procedure
-
-h2. Background
+# Node bootup procedure
+## Background
 
 On the first WalT prototype (2012), nodes were using the *u-boot* bootloader, in a version that had just been ported to raspberry pi boards.
 
@@ -16,7 +15,7 @@ for the raspberry pi do not work correctly in this configuration (they hang on b
 
 As a result, I tested the new version of u-boot (official one from denx because the rpi port has been added) and it works well (september 2016).
 
-h2. walt image structure
+## walt image structure
 
 In order to support several node models in WalT, we have to know which node model(s) a given image supports. For example, some images may support
 @rpi@ (B/B+), @rpi2@ and @rpi3@ boards.
@@ -27,7 +26,7 @@ In this directory (e.g @/rpi2@), we have:
 * the @kernel@ file
 * optionally a @dtb@ file (device-tree blob)
 
-h2. Bootup steps
+## Bootup steps
 
 # The board is powered on and starts its firmware
 # The firmware starts u-boot as a 2nd stage bootloader stored on the SD card
