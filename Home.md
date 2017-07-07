@@ -37,8 +37,7 @@ Having such a second boot stage script stored on the server will allow to update
  14. The walt image OS starts up
 
 <b id="f1">1</b> pc nodes require an intermediate grub2 bootloader, which launches ipxe network bootloader executable, compiled as a linux kernel. rpi nodes use directly u-boot. [↩](#a1)
-<b id="f2">2</b> Footnote content here. [↩](#a2)
-<b id="f3">3</b> Footnote content here. [↩](#a3)
-<b id="f4">4</b> Footnote content here. [↩](#a4)
-<b id="f5">5</b> Footnote content here. [↩](#a5)
-<b id="f6">6</b> Footnote content here. [↩](#a6)
+
+
+<li id="fn2" class="footnote-item"><p>Footnote text. <a href="#fnref2" class="footnote-backref">↩︎</a> <a href="#fnref2:1" class="footnote-backref">↩︎</a></p>
+</li>
