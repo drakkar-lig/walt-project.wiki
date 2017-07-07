@@ -20,9 +20,9 @@ when the image is ready and mounted, a symlink <tftp_root>/nodes/{mac_address} -
  6. The network bootloader loads and executes a second stage script stored in <tftp_root>/boot/ using tftp
 Having such a second boot stage script stored on the server will allow to update the boot procedure when we update the server, if needed in the future.
 
- 7. The network bootloader tries to load <tftp_root>/nodes/{mac_address}/{node_model}/kernel using tftp, or reboot if it fails (supposedly the walt image is not ready yet) [footnote: thanks to the symlink created earlier, this kernel is found inside the relevant image at /{node_model}/kernel]
+ 7. The network bootloader tries to load `<tftp_root>/nodes/{mac_address}/{node_model}/kernel` using tftp, or reboot if it fails (supposedly the walt image is not ready yet) [footnote: thanks to the symlink created earlier, this kernel is found inside the relevant image at /{node_model}/kernel]
 
- 8. The network bootloader starts the kernel (with the optional dtb), with the following kernel options init=<tftp_root>/bin/walt-init ip=dhcp root=/dev/nfs nfsroot=<server_ip>:/var/lib/walt/nodes/{mac_address},nfsvers=3 <etc>
+ 8. The network bootloader starts the kernel (with the optional dtb), with the following kernel options `init=<tftp_root>/bin/walt-init ip=dhcp root=/dev/nfs nfsroot=<server_ip>:/var/lib/walt/nodes/{mac_address},nfsvers=3 <etc>`
 
  9. The kernel starts, mounts the NFS share and then calls /usr/local/bin/walt-init, which is the intermediate init system
 
