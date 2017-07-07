@@ -7,7 +7,7 @@ Cette page va apparaître très bientot
  2. The firmware starts a network bootloader<sup name="a1">[1](#f1)</sup> stored on its local disk or flash device
 
  3. The network bootloader runs its DHCP client procedure in order to get its IP address + the address of the TFTP server
-    The type of node is passed to the DHCP server by using the VCI (vendor class identifier) or UCI (user class identifier) field of the DHCP request
+    The type of node is passed to the DHCP server by using the VCI<sup name="a2">[2](#f2)</sup> (vendor class identifier) or UCI<sup name="a3">[3](#f3)</sup> (user class identifier) field of the DHCP request
 
  4. The DHCP server (on the walt server) has a hook allowing to detect a lease has been delivered.
 When this happens, a python executable called walt-dhcp-event is run (with mac, ip and vci/uci as parameters).
@@ -35,8 +35,16 @@ Having such a second boot stage script stored on the server will allow to update
  13. walt-init calls `/sbin/init` in a chroot on top of the union
 
  14. The walt image OS starts up
-
-<b name="f1">1</b> pc nodes require an intermediate grub2 bootloader, which launches ipxe network bootloader executable, compiled as a linux kernel. rpi nodes use directly u-boot. [↩](#a1)
 ***
-juhikhnk
+<b name="f1">1</b> pc nodes require an intermediate grub2 bootloader, which launches ipxe network bootloader executable, compiled as a linux kernel. rpi nodes use directly u-boot. [↩](#a1)
+<b name="f2">2</b> u-boot uses vci to indicate the model of rpi[↩](#a2)
+<b name="f3">3</b> ipxe uses uci to indicate that the type of node is pc[↩](#a3)
+<b name="f4">4</b> For compatibility issues with different bootloaders symlinks are stored in two forms: xx:xx:xx:xx:xx:xx and xx-xx-xx-xx-xx-xx[↩](#a4)
+<b name="f5">5</b> u-boot also tries to load <tftp_root>/nodes/{mac_address}/{node_model}/dtb. If it fails, u-boot tries to load <tftp_root>/nodes/{mac_address}/{node_model}/nodtb, which is an empty file indicating the absence of associated with the image kernel device tree blob. If this also fails, the node reboots[↩](#a5)
+<b name="f6">6</b> [↩](#a6)
+<b name="f">2</b> [↩](#a2)
+<b name="f">2</b> [↩](#a2)
+<b name="f">2</b> [↩](#a2)
+***
+
 
