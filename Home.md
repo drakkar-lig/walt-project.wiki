@@ -36,4 +36,7 @@ Having such a second boot stage script stored on the server will allow to update
 
  14. The walt image OS starts up
 
+ Bla bla <sup id="a1">[1](#f1)</sup>
 
+
+<b id="f1">1</b> Footnote content here. [↩](#a1)
