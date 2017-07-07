@@ -4,7 +4,7 @@ Cette page va apparaître très bientot
 
  1. The board is powered on and starts its firmware
 
- 2. The firmware starts a network bootloader<sup id="a1">[1](#f1)</sup> stored on its local disk or flash device
+ 2. The firmware starts a network bootloader<sup name="a1">[1](#f1)</sup> stored on its local disk or flash device
 
  3. The network bootloader runs its DHCP client procedure in order to get its IP address + the address of the TFTP server
     The type of node is passed to the DHCP server by using the VCI (vendor class identifier) or UCI (user class identifier) field of the DHCP request
@@ -36,7 +36,7 @@ Having such a second boot stage script stored on the server will allow to update
 
  14. The walt image OS starts up
 
-<b id="f1">1</b> pc nodes require an intermediate grub2 bootloader, which launches ipxe network bootloader executable, compiled as a linux kernel. rpi nodes use directly u-boot. [↩](#a1)
+<b name="f1">1</b> pc nodes require an intermediate grub2 bootloader, which launches ipxe network bootloader executable, compiled as a linux kernel. rpi nodes use directly u-boot. [↩](#a1)
 
 
 <li id="fn2" class="footnote-item"><p>Footnote text. <a href="#fnref2" class="footnote-backref">↩︎</a> <a href="#fnref2:1" class="footnote-backref">↩︎</a></p>
