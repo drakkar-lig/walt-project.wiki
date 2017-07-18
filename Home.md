@@ -1,4 +1,4 @@
-Cette page va apparaître très bientot
+Cette page va être plus propre très bientôt
 
 ## Boot-up steps
 
@@ -36,12 +36,12 @@ Having such a second boot stage script stored on the server will allow to update
 
  14. The walt image OS starts up
 ***
-<b name="f1">1</b> pc nodes require an intermediate grub2 bootloader, which launches ipxe network bootloader executable, compiled as a linux kernel. rpi nodes use directly u-boot. [↩](#a1)
-<b name="f2">2</b> u-boot uses vci to indicate the model of rpi[↩](#a2)
-<b name="f3">3</b> ipxe uses uci to indicate that the type of node is pc[↩](#a3)
-<b name="f4">4</b> For compatibility issues with different bootloaders symlinks are stored in two forms: xx:xx:xx:xx:xx:xx and xx-xx-xx-xx-xx-xx[↩](#a4)
-<b name="f5">5</b> u-boot also tries to load <tftp_root>/nodes/{mac_address}/{node_model}/dtb. If it fails, u-boot tries to load <tftp_root>/nodes/{mac_address}/{node_model}/nodtb, which is an empty file indicating the absence of associated with the image kernel device tree blob. If this also fails, the node reboots[↩](#a5)
-<b name="f6">6</b> [↩](#a6)
+<b name="f1">1</b> pc nodes require an intermediate grub2 bootloader, which launches ipxe network bootloader executable, compiled as a linux kernel. rpi nodes use directly u-boot. [↩](#a1)  
+<b name="f2">2</b> u-boot uses vci to indicate the model of rpi[↩](#a2)  
+<b name="f3">3</b> ipxe uses uci to indicate that the type of node is pc[↩](#a3)  
+<b name="f4">4</b> For compatibility issues with different bootloaders symlinks are stored in two forms: xx:xx:xx:xx:xx:xx and xx-xx-xx-xx-xx-xx[↩](#a4)  
+<b name="f5">5</b> u-boot also tries to load <tftp_root>/nodes/{mac_address}/{node_model}/dtb. If it fails, u-boot tries to load <tftp_root>/nodes/{mac_address}/{node_model}/nodtb, which is an empty file indicating the absence of associated with the image kernel device tree blob. If this also fails, the node reboots[↩](#a5)  
+<b name="f6">6</b> [↩](#a6)  
 <b name="f">2</b> [↩](#a2)
 <b name="f">2</b> [↩](#a2)
 <b name="f">2</b> [↩](#a2)
