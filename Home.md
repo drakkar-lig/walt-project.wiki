@@ -13,18 +13,18 @@ Cette page va être plus propre très bientôt
 When this happens, a python executable called walt-dhcp-event is run (with mac, ip and vci/uci as parameters).
 This allows to send a node registration request to walt-server-daemon
 
- 5. If the node is new:
-walt-server-daemon ensures the default image for this model of node is downloaded and mounted. (This step may last a long time if it involves downloading an image from the docker hub.)
-when the image is ready and mounted, a symlink `<tftp_root>/nodes/{mac_address} -> <tftp_root>/images/<docker_image>/fs`, that is to the corresponding filesystem, is created.
+ 5. If the node is new:  
+walt-server-daemon ensures the default image for this model of node is downloaded and mounted. (This step may last a long time if it involves downloading an image from the docker hub.)  
+when the image is ready and mounted, a symlink<sup name="a4">[4](#f4)</sup> `<tftp_root>/nodes/{mac_address} -> <tftp_root>/images/<docker_image>/fs`, that is to the corresponding filesystem, is created.
 
  6. The network bootloader loads and executes a second stage script stored in `<tftp_root>/boot/` using tftp
 Having such a second boot stage script stored on the server will allow to update the boot procedure when we update the server, if needed in the future.
 
- 7. The network bootloader tries to load `<tftp_root>/nodes/{mac_address}/{node_model}/kernel` using tftp, or reboot if it fails (supposedly the walt image is not ready yet)
+ 7. The network bootloader tries to load the kernel<sup name="a5">[5](#f5)</sup> `<tftp_root>/nodes/{mac_address}/{node_model}/kernel` using tftp, or reboots if it fails (supposedly the walt image is not ready yet)
 
- 8. The network bootloader starts the kernel (with the optional dtb), with the following kernel options `init=<tftp_root>/bin/walt-init ip=dhcp root=/dev/nfs nfsroot=<server_ip>:/var/lib/walt/nodes/{mac_address},nfsvers=3 <etc>`
+ 8. The network bootloader starts the kernel (with the optional dtb), with the following kernel options `init=<tftp_root>/bin/walt-init ip=dhcp root=/dev/nfs nfsroot=<server_ip>:/var/lib/walt/nodes/{mac_address},nfsvers=3` and others<sup name="a6">[6](#f6)</sup>
 
- 9. The kernel starts, mounts the NFS share and then calls `/usr/local/bin/walt-init`, which is the intermediate init system
+ 9. The kernel starts, mounts the NFS share and then calls `/usr/local/bin/walt-init`, which is the intermediate init system<sup name="a7">[7](#f7)</sup>
 
  10. walt-init starts the NFS watchdog process (to periodically check that the NFS share is accessible and reboot otherwise)
 
@@ -32,7 +32,7 @@ Having such a second boot stage script stored on the server will allow to update
 
  12. walt-init mounts a union of the NFS root and a virtual filesystem in RAM (to keep the NFS share read-only)
 
- 13. walt-init calls `/sbin/init` in a chroot on top of the union
+ 13. walt-init calls the init system<sup name="a8">[8](#f8)</sup> `/sbin/init` in a chroot on top of the union
 
  14. The walt image OS starts up
 ***
@@ -41,10 +41,6 @@ Having such a second boot stage script stored on the server will allow to update
 <b name="f3">3</b> ipxe uses uci to indicate that the type of node is pc[↩](#a3)  
 <b name="f4">4</b> For compatibility issues with different bootloaders symlinks are stored in two forms: xx:xx:xx:xx:xx:xx and xx-xx-xx-xx-xx-xx[↩](#a4)  
 <b name="f5">5</b> u-boot also tries to load <tftp_root>/nodes/{mac_address}/{node_model}/dtb. If it fails, u-boot tries to load <tftp_root>/nodes/{mac_address}/{node_model}/nodtb, which is an empty file indicating the absence of associated with the image kernel device tree blob. If this also fails, the node reboots[↩](#a5)  
-<b name="f6">6</b> [↩](#a6)  
-<b name="f">2</b> [↩](#a2)
-<b name="f">2</b> [↩](#a2)
-<b name="f">2</b> [↩](#a2)
-***
-
-
+<b name="f6">6</b> for pc-x86-64 : panic=30 walt.node.model=pc-x86-64 ; for rpi : console=ttyAMA0,115200 console=tty1 smsc95xx.macaddr={ethaddr} walt.node.model={rpi_model} panic=15 [↩](#a6)  
+<b name="f7">7</b> walt requires an intermediate init system to launch some specific monitoring and management services [↩](#a7)  
+<b name="f">8</b> this is the real init system corresponding to the booted image[↩](#a8)  
