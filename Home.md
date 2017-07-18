@@ -43,4 +43,4 @@ Having such a second boot stage script stored on the server will allow to update
 <b name="f5">5</b> u-boot also tries to load <tftp_root>/nodes/{mac_address}/{node_model}/dtb. If it fails, u-boot tries to load <tftp_root>/nodes/{mac_address}/{node_model}/nodtb, which is an empty file indicating the absence of associated with the image kernel device tree blob. If this also fails, the node reboots[↩](#a5)  
 <b name="f6">6</b> for pc-x86-64 : panic=30 walt.node.model=pc-x86-64 ; for rpi : console=ttyAMA0,115200 console=tty1 smsc95xx.macaddr={ethaddr} walt.node.model={rpi_model} panic=15 [↩](#a6)  
 <b name="f7">7</b> walt requires an intermediate init system to launch some specific monitoring and management services [↩](#a7)  
-<b name="f">8</b> this is the real init system corresponding to the booted image[↩](#a8)  
+<b name="f">8</b> This is the real init system corresponding to the booted image[↩](#a8)  
